@@ -1,11 +1,10 @@
+import { API_KEY, WS_URL } from "../constants/consts.js";
 document.addEventListener("DOMContentLoaded", async () => {
     const token = localStorage.getItem("token");
     if (!token) {
         window.location.href = "/login";
         return;
     }
-
-    const API_KEY = "sk_test_9fA3KxP2QmL7ZC8R4WbE1N6YHVDuT0J";
 
     const profileInfo = document.getElementById("profileInfo");
     const updateForm = document.getElementById("updateProfileForm");

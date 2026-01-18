@@ -42,50 +42,52 @@
 
 @section('scripts')
     <script>
-        const API_KEY = 'sk_test_9fA3KxP2QmL7ZC8R4WbE1N6YHVDuT0J';
+        const API_KEY = "{{ env('API_KEY') }}";
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", async function(e) {
+                e.preventDefault();
 
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
 
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+                const loginMessage = document.getElementById("loginMessage");
+                loginMessage.textContent = "";
+                loginMessage.classList.remove("text-red-500", "text-green-500");
 
-            const loginMessage = document.getElementById('loginMessage');
-            loginMessage.textContent = '';
-            loginMessage.classList.remove('text-red-500', 'text-green-500');
+                try {
+                    const res = await fetch("/api/v1/users/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                            "x-api-key": API_KEY,
+                        },
+                        body: JSON.stringify({
+                            email,
+                            password,
+                        }),
+                    });
 
-            try {
-                const res = await fetch('/api/v1/users/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'x-api-key': API_KEY
-                    },
-                    body: JSON.stringify({
-                        email,
-                        password
-                    })
-                });
+                    const json = await res.json();
 
-                const json = await res.json();
-
-                if (res.ok) {
-                    localStorage.setItem('token', json.data.token);
-                    loginMessage.textContent = "تم تسجيل الدخول بنجاح!";
-                    loginMessage.classList.add('text-green-500');
-                    setTimeout(() => {
-                        window.location.href = "{{ route('home') }}";
-                    }, 500);
-                } else {
-                    loginMessage.textContent = json.message || "فشل تسجيل الدخول";
-                    loginMessage.classList.add('text-red-500');
+                    if (res.ok) {
+                        localStorage.setItem("token", json.data.token);
+                        localStorage.setItem("userId", json.data.user.id);
+                        loginMessage.textContent = "تم تسجيل الدخول بنجاح!";
+                        loginMessage.classList.add("text-green-500");
+                        setTimeout(() => {
+                            window.location.href = "{{ route('home') }}";
+                        }, 500);
+                    } else {
+                        loginMessage.textContent = json.message || "فشل تسجيل الدخول";
+                        loginMessage.classList.add("text-red-500");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    loginMessage.textContent = "حدث خطأ في الاتصال";
+                    loginMessage.classList.add("text-red-500");
                 }
-            } catch (err) {
-                console.error(err);
-                loginMessage.textContent = "حدث خطأ في الاتصال";
-                loginMessage.classList.add('text-red-500');
-            }
-        });
+            });
     </script>
 @endsection

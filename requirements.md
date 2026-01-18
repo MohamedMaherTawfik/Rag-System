@@ -16,7 +16,7 @@ Functional Requirements
    ● Any unauthenticated attempt to connect to the WebSocket must be rejected
    immediately.
 
-2. PDF Upload & Indexing
+2. PDF Upload & Indexing == upload
    ● Create a versioned endpoint: /api/v1/pdf/upload == done
    ● Validate uploaded files:
    ○ PDF files only ==done
@@ -24,8 +24,8 @@ Functional Requirements
    ○ Reject empty or corrupted PDFs == done
    ● Extract text from the PDF.== done
    ● Chunk and preprocess the text for retrieval.== done
-   ● Store embeddings in a vector database (FAISS, Chroma, Qdrant, or similar).
-   ● Ensure all uploaded content is scoped to the authenticated user.
+   ● Store embeddings in a vector database (FAISS, Chroma, Qdrant, or similar). == done
+   ● Ensure all uploaded content is scoped to the authenticated user. == done
 
 3. WebSocket Chat (RAG + LLM)
    ● Implement a dedicated WebSocket endpoint for chat.

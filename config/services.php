@@ -39,4 +39,8 @@ return [
         'key' => env('OPENAI_API_KEY'),
     ],
 
+    'qdrant' => [
+        'url' => env('QDRANT_URL', 'http://localhost:6333'),
+    ]
+
 ];
